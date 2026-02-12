@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>লোন অ্যাপ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: white; margin: 0; }
+    .container { max-width: 430px; margin: auto; padding: 25px; }
+    h2, h3 { text-align: center; margin-bottom: 20px; }
+    input, button { width: 100%; padding: 14px; margin: 12px 0; border-radius: 10px; border: none; font-size: 15px; }
+    button { background: #22c55e; color: black; font-weight: bold; cursor: pointer; }
+    .secondary { background: #38bdf8; }
+    .danger { background: #ef4444; color: white; }
+    .hidden { display: none; }
+    .card { background: #1e293b; padding: 20px; border-radius: 15px; margin: 18px 0; box-shadow: 0 0 10px rgba(0,0,0,0.3); }
+    .balance-box { background: linear-gradient(135deg, #22c55e, #16a34a); color: black; padding: 18px; border-radius: 15px; text-align: center; font-weight: bold; margin: 25px 0; font-size: 18px; }
+    .nav { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; gap: 10px; }
+    .profile-card { background: #1e293b; padding: 12px 14px; border-radius: 12px; box-shadow: 0 0 8px rgba(0,0,0,0.3); font-size: 13px; }
+    .profile-card strong { font-size: 14px; }
+    .loan-btn { font-size: 18px; background: linear-gradient(135deg, #facc15, #fde047); border-radius: 12px; }
+    .section { margin-top: 25px; }
+    .center { text-align: center; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LOGIN / SIGNUP -->
+  <div id="authSection">
+    <h2>লগইন / রেজিস্ট্রেশন</h2>
+    <input type="text" id="username" placeholder="নাম্বার / ইমেইল / ইউজারনেম">
+    <input type="password" id="password" placeholder="পাসওয়ার্ড">
+    <button onclick="signup()">রেজিস্ট্রেশন করুন</button>
+    <button class="secondary" onclick="login()">লগইন করুন</button>
+    <p id="authMsg" style="text-align:center;color:yellow;"></p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden">
+
+    <div class="nav">
+      <div class="profile-card">
+        <strong id="profileName"></strong><br>
+        <span id="profileContact"></span><br>
+        <span>ID: <span id="profileCode"></span></span>
+      </div>
+      <button class="danger" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="balance-box">
+      ব্যালেন্স: ৳<span id="balance">0</span>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div id="mainMenu" class="section">
+      <button onclick="showSection('deposit')">Deposit</button>
+      <button onclick="showSection('withdraw')">Withdraw</button>
+      <button onclick="showSection('support')">Customer Care</button>
+      <button class="secondary" onclick="showSection('plans')">লোন প্ল্যান</button>
+    </div>
+
+    <!-- DEPOSIT -->
+    <div id="depositSection" class="hidden section">
+      <h3>ডিপোজিট করুন</h3>
+      <p class="center">এই নাম্বারে টাকা পাঠান:</p>
+      <p class="center"><strong>0177777777777</strong></p>
+      <input type="text" id="trxId" placeholder="ট্রানজেকশন আইডি লিখুন">
+      <button onclick="confirmDeposit()">ডিপোজিট কনফার্ম করুন</button>
+      <button class="secondary" onclick="showSection('main')">ফিরে যান</button>
+    </div>
+
+    <!-- WITHDRAW -->
+    <div id="withdrawSection" class="hidden section">
+      <h3>উইথড্র করুন</h3>
+      <input type="text" id="withdrawNumber" placeholder="বাংলাদেশী নাম্বার লিখুন">
+      <input type="number" id="withdrawAmount" placeholder="টাকার পরিমাণ লিখুন">
+      <button onclick="withdraw()">উইথড্র করুন</button>
+      <button class="secondary" onclick="showSection('main')">ফিরে যান</button>
+    </div>
+
+    <!-- SUPPORT -->
+    <div id="supportSection" class="hidden section">
+      <h3>কাস্টমার কেয়ার</h3>
+      <p>ইমেইল: support@loanapp.com</p>
+      <p>ফোন: +880123456789</p>
+      <p>হোয়াটসঅ্যাপ: +880123456789</p>
+      <button class="secondary" onclick="showSection('main')">ফিরে যান</button>
+    </div>
+
+    <!-- LOAN PLANS -->
+    <div id="plansSection" class="hidden section">
+      <h3>লোন প্ল্যানসমূহ</h3>
+
+      <div class="card">
+        <p>লোন: ৳১০,০০০</p>
+        <p>জমা দিতে হবে: ৳১,৫০০</p>
+        <button class="loan-btn" onclick="applyLoan()">লোন নিন</button>
+      </div>
+
+      <div class="card">
+        <p>লোন: ৳২০,০০০</p>
+        <p>জমা দিতে হবে: ৳৩,০০০</p>
+        <button class="loan-btn" onclick="applyLoan()">লোন নিন</button>
+      </div>
+
+      <div class="card">
+        <p>লোন: ৳৩০,০০০</p>
+        <p>জমা দিতে হবে: ৳৪,৫০০</p>
+        <button class="loan-btn" onclick="applyLoan()">লোন নিন</button>
+      </div>
+
+      <div class="card">
+        <p>লোন: ৳৪০,০০০</p>
+        <p>জমা দিতে হবে: ৳৬,০০০</p>
+        <button class="loan-btn" onclick="applyLoan()">লোন নিন</button>
+      </div>
+
+      <div class="card">
+        <p>লোন: ৳৫০,০০০</p>
+        <p>জমা দিতে হবে: ৳৭,৫০০</p>
+        <button class="loan-btn" onclick="applyLoan()">লোন নিন</button>
+      </div>
+
+      <div class="card">
+        <p>লোন: ৳৬০,০০০</p>
+        <p>জমা দিতে হবে: ৳৯,০০০</p>
+        <button class="loan-btn" onclick="applyLoan()">লোন নিন</button>
+      </div>
+
+      <div class="card">
+        <p>লোন: ৳৭০,০০০</p>
+        <p>জমা দিতে হবে: ৳১০,৫০০</p>
+        <button class="loan-btn" onclick="applyLoan()">লোন নিন</button>
+      </div>
+
+      <div class="card">
+        <p>লোন: ৳৮০,০০০</p>
+        <p>জমা দিতে হবে: ৳১২,০০০</p>
+        <button class="loan-btn" onclick="applyLoan()">লোন নিন</button>
+      </div>
+
+      <div class="card">
+        <p>লোন: ৳৯০,০০০</p>
+        <p>জমা দিতে হবে: ৳১৩,৫০০</p>
+        <button class="loan-btn" onclick="applyLoan()">লোন নিন</button>
+      </div>
+
+      <div class="card">
+        <p>লোন: ৳১,০০,০০০</p>
+        <p>জমা দিতে হবে: ৳১৫,০০০</p>
+        <button class="loan-btn" onclick="applyLoan()">লোন নিন</button>
+      </div>
+
+      <button class="secondary" onclick="showSection('main')">ফিরে যান</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  window.onload = function () {
+    const loggedIn = localStorage.getItem("loggedIn");
+    if (loggedIn === "true") {
+      showDashboard();
+    }
+  };
+
+  function generateCode() {
+    return Math.floor(100000 + Math.random() * 900000);
+  }
+
+  function signup() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    if (!user || !pass) {
+      document.getElementById("authMsg").innerText = "সব ঘর পূরণ করুন।";
+      return;
+    }
+    localStorage.setItem("user", user);
+    localStorage.setItem("pass", pass);
+    localStorage.setItem("balance", "0");
+    localStorage.setItem("code", generateCode());
+    document.getElementById("authMsg").innerText = "রেজিস্ট্রেশন সফল হয়েছে! এখন লগইন করুন।";
+  }
+
+  function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    const savedUser = localStorage.getItem("user");
+    const savedPass = localStorage.getItem("pass");
+
+    if (user === savedUser && pass === savedPass) {
+      localStorage.setItem("loggedIn", "true");
+      showDashboard();
+    } else {
+      document.getElementById("authMsg").innerText = "ভুল তথ্য দেওয়া হয়েছে।";
+    }
+  }
+
+  function logout() {
+    localStorage.setItem("loggedIn", "false");
+    location.reload();
+  }
+
+  function showDashboard() {
+    document.getElementById("authSection").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    updateBalance();
+    showProfile();
+  }
+
+  function updateBalance() {
+    document.getElementById("balance").innerText = localStorage.getItem("balance") || "0";
+  }
+
+  function showProfile() {
+    document.getElementById("profileName").innerText = localStorage.getItem("user");
+    document.getElementById("profileContact").innerText = localStorage.getItem("user");
+    document.getElementById("profileCode").innerText = localStorage.getItem("code");
+  }
+
+  function showSection(section) {
+    document.getElementById("mainMenu").classList.add("hidden");
+    document.getElementById("depositSection").classList.add("hidden");
+    document.getElementById("withdrawSection").classList.add("hidden");
+    document.getElementById("supportSection").classList.add("hidden");
+    document.getElementById("plansSection").classList.add("hidden");
+
+    if (section === "main") document.getElementById("mainMenu").classList.remove("hidden");
+    if (section === "deposit") document.getElementById("depositSection").classList.remove("hidden");
+    if (section === "withdraw") document.getElementById("withdrawSection").classList.remove("hidden");
+    if (section === "support") document.getElementById("supportSection").classList.remove("hidden");
+    if (section === "plans") document.getElementById("plansSection").classList.remove("hidden");
+  }
+
+  function confirmDeposit() {
+    const trx = document.getElementById("trxId").value;
+    if (!trx) return alert("ট্রানজেকশন আইডি লিখুন।");
+    alert("ডিপোজিট সফল হয়েছে!");
+    document.getElementById("trxId").value = "";
+  }
+
+  function withdraw() {
+    const number = document.getElementById("withdrawNumber").value;
+    const amount = parseFloat(document.getElementById("withdrawAmount").value);
+    let balance = parseFloat(localStorage.getItem("balance")) || 0;
+
+    if (!number || number.length < 11) return alert("সঠিক বাংলাদেশী নাম্বার দিন।");
+    if (isNaN(amount) || amount <= 0) return alert("সঠিক টাকার পরিমাণ লিখুন।");
+    if (amount > balance) return alert("পর্যাপ্ত ব্যালেন্স নেই।");
+
+    balance -= amount;
+    localStorage.setItem("balance", balance);
+    updateBalance();
+    alert("উইথড্র সফল হয়েছে!");
+    document.getElementById("withdrawNumber").value = "";
+    document.getElementById("withdrawAmount").value = "";
+  }
+
+  function applyLoan() {
+    alert("পর্যাপ্ত ব্যালেন্স নেই।");
+  }
+</script>
+
+</body>
+</html>
